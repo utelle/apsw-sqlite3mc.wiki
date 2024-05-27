@@ -4,6 +4,9 @@ To make a local dev environment after checking out the source
 # do this once
 python3 -m venv .venv
 
+# do this once if you use vscode / language server
+make langserver
+
 # this updates the current shell to pick up tools from the .venv directory
 . .venv/bin/activate
 
