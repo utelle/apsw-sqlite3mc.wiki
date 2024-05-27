@@ -16,6 +16,9 @@ make dev-depends
 # to build
 python3 setup.py build_ext --inplace --force --enable-all-extensions
 
-# to run tests
+# to run all tests
 python3 -m apsw.tests
+
+# to run just out tests
+python3 -m apsw.mctests
 ````
