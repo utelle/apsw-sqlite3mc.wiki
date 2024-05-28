@@ -1,6 +1,9 @@
 To make a local dev environment after checking out the source
 
 ````
+# Ensure you are on the sqlite3mc branch
+git switch sqlite3mc
+
 # do this once
 python3 -m venv .venv
 
