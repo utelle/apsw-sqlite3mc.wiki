@@ -16,7 +16,8 @@ make langserver
 # this updates the development packages - run once, and then weekly
 make dev-depends
 
-# to build
+# to build.  You can also add --debug on the end which will turn on all assertions
+# and provide debug flags to the compiler and linker
 python3 setup.py build_ext --inplace --force --enable-all-extensions
 
 @ to customize build
