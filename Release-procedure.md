@@ -15,7 +15,6 @@ git merge upstream/master
 
 # Sync back to github
 git push
-
 # Check the tags - you'll want the relevant/most recent one
 git tag --sort=-creatordate | head
 
@@ -32,6 +31,13 @@ cp WHEREVER/THE/AMALGAMATION/IS/sqlite3mc_amalgamation.c sqlite3/sqlite3.c
 git add sqlite3/sqlite3.c
 git commit -m "update sqlite3mc amalgamation"
 git push
+
+# Update the configure related files using the relevant amalgamation
+tools/update-configure.py  https://sqlite.org/2024/sqlite-autoconf-3460000.tar.gz  -- REPLACE URL!
+# If it says any files got updated, add and commit
+git add sqlite3/configure/ltmain.sh sqlite3/configure/configure
+git commit -m "update autoconf related files"
+
 ````
 
 You can now publish the result.  Go to [github actions](https://github.com/utelle/apsw-sqlite3mc/actions/workflows/build-pypi.yml).  MAKE SURE YOU RUN IT FROM THE sqlite3mc BRANCH!
