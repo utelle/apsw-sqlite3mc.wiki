@@ -29,6 +29,10 @@ python3 -m apsw.tests
 # to run just our tests
 python3 -m apsw.mctests
 
+# you can get a CLI shell (with several extra useful commands).  uri params
+# are enabled like with the sqlite3 cli
+python3 -m apsw name.db
+
 # To run gdb, invoke like this and set a breakpoint before starting the program
 $ gdb --args python3 issue.py
 (gdb) b mcIoFetch
