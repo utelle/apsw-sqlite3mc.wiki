@@ -32,12 +32,22 @@ git add sqlite3/sqlite3.c
 git commit -m "update sqlite3mc amalgamation"
 git push
 
-# Update the configure related files using the relevant amalgamation
+# Update the configure related files using the relevant SQLite amalgamation
 tools/update-configure.py  https://sqlite.org/2024/sqlite-autoconf-3460000.tar.gz  -- REPLACE URL!
 # If it says any files got updated, add and commit
 git add sqlite3/configure/ltmain.sh sqlite3/configure/configure
 git commit -m "update autoconf related files"
 
+# Make a virtual environment if you aren't using one already
+rm -rf .venv
+python3 -m venv .venv
+. .venv.bin.activate
+
+# Update the venv
+make dev-depends
+
+# Local sanity check build and test
+python3 build_ext --inplace --force --debug text
 ````
 
-You can now publish the result.  Go to [github actions](https://github.com/utelle/apsw-sqlite3mc/actions/workflows/build-pypi.yml).  MAKE SURE YOU RUN IT FROM THE sqlite3mc BRANCH!
+You can now build, test, and publish the result via Github actions.  Go to [github actions](https://github.com/utelle/apsw-sqlite3mc/actions/workflows/build-pypi.yml).  MAKE SURE YOU RUN IT FROM THE sqlite3mc BRANCH!
