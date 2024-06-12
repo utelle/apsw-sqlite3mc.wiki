@@ -32,6 +32,9 @@ git add sqlite3/sqlite3.c
 git commit -m "update sqlite3mc amalgamation"
 git push
 
+# If the sqlite3mc amalgamation changed, edit README.rst because it
+# shows the version number in example output
+
 # Update the configure related files using the relevant SQLite amalgamation
 tools/update-configure.py  https://sqlite.org/2024/sqlite-autoconf-3460000.tar.gz  -- REPLACE URL!
 # If it says any files got updated, add and commit
