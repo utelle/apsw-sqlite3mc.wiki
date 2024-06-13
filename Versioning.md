@@ -6,7 +6,8 @@ The version number is picked up from [src/apswversion.h](https://github.com/utel
 
 The first three components must remain the SQLite version number.
 
+If this project needs to do a revision then add another numeric component on the end, and remove it in the next mainstream release.
+
 The Python tooling will reject version numbers that do not [match this pattern](https://github.com/pypa/setuptools/blob/main/setuptools/_vendor/packaging/version.py#L115).
 
-
-
+Historically only 4 numeric components were accepted because that is what [Windows allowed](https://learn.microsoft.com/en-us/windows/win32/menurc/versioninfo-resource#parameters).  Testing shows that is no longer a restriction.
